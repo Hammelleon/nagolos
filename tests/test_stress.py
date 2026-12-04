@@ -2,7 +2,7 @@
 Run: python3 -m unittest test_stress -v
 """
 import unittest
-from udarnik.stress import (ACUTE, plus_to_acute, strip_marks, move_stress_in_word,
+from nagolos.stress import (ACUTE, plus_to_acute, strip_marks, move_stress_in_word,
                     word_stress_index, click_to_stress, find_homographs)
 
 A = ACUTE

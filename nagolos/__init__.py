@@ -1,4 +1,4 @@
-"""Udarnik — dictionary-first word stress for Russian & Ukrainian text,
+"""Nagolos — dictionary-first word stress for Russian & Ukrainian text,
 built for local TTS voice-over. See docs/DESIGN.md."""
 from .stress import plus_to_acute, strip_marks, move_stress_in_word, click_to_stress, find_homographs
 from .dict_layer import accent_text, lookup_word

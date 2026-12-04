@@ -1,4 +1,4 @@
-# Udarnik — design
+# Nagolos — design
 
 ## Problem
 

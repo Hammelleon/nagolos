@@ -2,7 +2,7 @@
 Run: python3 -m unittest test_dict_layer -v
 """
 import unittest
-from udarnik.dict_layer import accent_text, lookup_word
+from nagolos.dict_layer import accent_text, lookup_word
 
 A = "\u0301"
 

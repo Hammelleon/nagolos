@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from udarnik.dict_layer import accent_text
-from udarnik.dict_queue import UnresolvedQueue, build_db, SqliteStressDict
+from nagolos.dict_layer import accent_text
+from nagolos.dict_queue import UnresolvedQueue, build_db, SqliteStressDict
 
 A = "\u0301"
 

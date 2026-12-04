@@ -1,6 +1,6 @@
 # Third-party components and data — licenses & attribution
 
-Udarnik's own code is MIT (see `LICENSE`). Below is every third-party
+Nagolos's own code is MIT (see `LICENSE`). Below is every third-party
 component or dataset the project uses or plans to bundle, with its license
 verified against the primary source. Rule of the project: **only CC0 /
 MIT / BSD / Apache-2.0 are bundled.** Anything else is listed under

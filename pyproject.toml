@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "udarnik"
+name = "nagolos"
 version = "0.1.0"
 description = "Dictionary-first word stress for Russian & Ukrainian text — local TTS voice-over without wrong accents"
 readme = "README.md"
@@ -20,4 +20,4 @@ classifiers = [
 ]
 
 [tool.setuptools]
-packages = ["udarnik"]
+packages = ["nagolos"]

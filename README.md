@@ -1,10 +1,10 @@
-# Udarnik — stress marks first, guessing last
+# Nagolos — stress marks first, guessing last
 
 **Free, local, dictionary-first word-stress engine for Russian and Ukrainian text**, built for TTS voice-over: dubbing, audiobooks, video narration.
 
 > Paid cloud re-voicing sells you correct pronunciation by the minute.
 > Your own computer can do it for free — if the stress marks are right.
-> Udarnik makes the marks right, shows them to you, and lets you fix any
+> Nagolos makes the marks right, shows them to you, and lets you fix any
 > of them with **one click**. Your click is law: the engine obeys it even
 > against the dictionary.
 
@@ -18,7 +18,7 @@ TTS engines guess — and guess wrong on homographs, names and rare words
 (`Н+ова`, not `Нов+а`). Neural accentors alone still miss a few percent —
 enough to spoil every second sentence of a voice-over.
 
-Udarnik's answer is boring and deterministic: **look the word up first,
+Nagolos's answer is boring and deterministic: **look the word up first,
 guess only when nobody knows it.**
 
 ## The layer stack
@@ -74,7 +74,7 @@ python -m unittest discover -s tests -v
 ```
 
 ```python
-from udarnik import accent_text, build_db, SqliteStressDict
+from nagolos import accent_text, build_db, SqliteStressDict
 
 build_db(["dictionaries/koziev.txt", "dictionaries/ruaccent.txt"], "stress.db")
 db = SqliteStressDict("stress.db")
