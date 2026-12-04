@@ -1,4 +1,4 @@
-"""Chain tests for Udarnik PoC stress logic: gesture -> core -> result.
+"""Chain tests for Nagolos PoC stress logic: gesture -> core -> result.
 Run: python3 -m unittest test_stress -v
 """
 import unittest

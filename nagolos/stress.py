@@ -1,4 +1,4 @@
-"""Udarnik PoC core: stress markup logic (pure python, no Qt, no models).
+"""Nagolos PoC core: stress markup logic (pure python, no Qt, no models).
 
 Internal format: U+0301 combining acute AFTER the stressed vowel.
 Accentor (ruaccent) format: '+' BEFORE the stressed vowel.

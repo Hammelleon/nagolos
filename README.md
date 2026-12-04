@@ -34,7 +34,7 @@ Priority, highest first:
    - UA: lang-uk/ukrainian-word-stress — ~2.9M word forms, **MIT**
    - EN: CMUdict — **BSD-2**
    
-   A word form with several stress variants is a **homograph**: Udarnik
+   A word form with several stress variants is a **homograph**: Nagolos
    returns all variants and flags the word — it never guesses silently.
 4. **A neural accentor** (RUAccent) — only for words no dictionary knows,
    and as a *hint* for homographs, never as the final word.

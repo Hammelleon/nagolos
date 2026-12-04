@@ -1,4 +1,4 @@
-"""Udarnik PoC P.2: live accentor probe — run on Maksym's PC.
+"""Nagolos PoC P.2: live accentor probe — run on Maksym's PC.
 
 Tests the PRIMARY candidate, Den4ikAI/ruaccent (pip package `ruaccent`),
 on the control set and prints a table: sentence -> accented (+ format)

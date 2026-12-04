@@ -1,4 +1,4 @@
-"""Udarnik dictionary-first accentuation (Maksym's addition, 2026-12-03).
+"""Nagolos dictionary-first accentuation (Maksym's addition, 2026-12-03).
 
 Priority, highest first:
   1. manual mark already in the text  — law, never overridden
