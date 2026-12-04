@@ -57,6 +57,29 @@ One internal format: **U+0301 combining acute after the stressed vowel**
 input and converted losslessly — including when you resolve queued words
 by hand.
 
+## Video mode — dub a finished video right inside Nagolos *(in development)*
+
+Nagolos is growing from a stress engine into a **free local voice-over
+studio for video**:
+
+1. Drop in a **finished video** and paste your narration text.
+2. Nagolos splits the text into fragments, voices each fragment separately
+   and lays them along the video's timeline (pauses and gentle tempo
+   fitting), then exports one finished file: **your video, dubbed**.
+3. **A voice per character** — the full voice set and voice styles of
+   Smart Video Factory move in: different voices per speaker, pitch up /
+   pitch down, narrator styles. Voice export also works fragment-by-fragment
+   (per sentence/paragraph) for manual editing in your own editor.
+4. **Factory integration:** a button inside Smart Video Factory opens
+   Nagolos as a separate window/process; you drag the rendered video in,
+   Nagolos mounts the sound while the Factory keeps rendering the next
+   video in parallel.
+
+Honest status: this mode is **raw and in active development** — the stress
+core below is tested and real; the video mode is being built now and lands
+step by step. No cloud, no per-minute meter, no subscription — the paid
+cloud re-voicing weakness, answered locally and free.
+
 ## Status
 
 `v0.1.0` — the stress core is here and tested: mark conversion, one-click
@@ -64,7 +87,8 @@ stress moving, the dictionary-first layer, the local DB builder and the
 unresolved queue (27 chain tests). The desktop editor (PySide6) and the
 Qwen3-TTS synthesis back end (Apache-2.0, with a Russian stress fine-tune
 that follows manual marks in 96% of counter-dictionary cases) are the next
-milestones — see [docs/DESIGN.md](docs/DESIGN.md).
+milestones, together with the Video mode above — see
+[docs/DESIGN.md](docs/DESIGN.md).
 
 ## Quick start (core library)
 
