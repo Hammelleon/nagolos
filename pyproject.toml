@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Dictionary-first word stress for Russian & Ukrainian text — local TTS voice-over without wrong accents"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Maksym Vyshnyk", email = "vishnikmax@gmail.com" }]
+authors = [{ name = "Maksym Vyshnyk", email = "mvsoftwarestudio.tb@gmail.com" }]
 requires-python = ">=3.10"
 keywords = ["tts", "russian", "ukrainian", "stress", "accent", "pronunciation", "voice-over"]
 classifiers = [
