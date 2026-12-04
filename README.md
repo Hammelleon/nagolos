@@ -101,5 +101,5 @@ Wiktionary extracts) are **deliberately excluded**, however good they are.
 
 ---
 
-By [MV Software Studio](https://github.com/) — free local tools where the
+By [MV Software Studio](https://github.com/Hammelleon) — free local tools where the
 paid cloud is weakest. No subscriptions, ever.
