@@ -90,10 +90,18 @@ that follows manual marks in 96% of counter-dictionary cases) are the next
 milestones, together with the Video mode above — see
 [docs/DESIGN.md](docs/DESIGN.md).
 
-## Quick start (core library)
+## How to get Nagolos
+
+This repository is the project's **showcase**: description, design and
+the tested stress core. The finished program is **not** a public
+download — it is issued **on request**: write to
+**mvsoftwarestudio.tb@gmail.com**, and we send you the build together
+with a personal activation code for your machine. One honest fixed
+price, no subscription, yours forever.
+
+## Core library (in this repo)
 
 ```bash
-pip install -e .
 python -m unittest discover -s tests -v
 ```
 
