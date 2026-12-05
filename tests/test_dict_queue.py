@@ -2,6 +2,7 @@
 Run: python3 -m unittest test_dict_queue -v
 """
 import tempfile
+import json
 import unittest
 from pathlib import Path
 
@@ -74,3 +75,22 @@ class TestQueue(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRealFormats(unittest.TestCase):
+    def test_koziev_caret_and_json_source(self):
+        import gzip as _gz
+        tmp = tempfile.TemporaryDirectory(dir=".")
+        d = Path(tmp.name)
+        (d / "koziev.tsv").write_text(
+            "замок\tз+амок\nзамок\tзам^ок\n-де\t-д^е\n", encoding="utf-8")
+        with _gz.open(d / "accents.json.gz", "wt", encoding="utf-8") as f:
+            json.dump({"кошка": "к+ошка", "нова": "н+ова"}, f, ensure_ascii=False)
+        build_db([d / "koziev.tsv", d / "accents.json.gz"], d / "s.db")
+        db = SqliteStressDict(d / "s.db")
+        try:
+            self.assertEqual(db["замок"], [f"за{A}мок", f"замо{A}к"])
+            self.assertEqual(db["кошка"], [f"ко{A}шка"])
+            self.assertEqual(db["нова"], [f"но{A}ва"])
+        finally:
+            db.close(); tmp.cleanup()

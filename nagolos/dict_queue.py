@@ -8,6 +8,8 @@ Build: open dictionaries are downloaded once by the app, then imported
 and indexed into the app's OWN local SQLite stress DB. Import+indexing,
 not ML training.
 """
+import gzip
+import json
 import re
 import sqlite3
 from pathlib import Path
@@ -56,25 +58,60 @@ class UnresolvedQueue:
 
 # ---------------- one-time DB build ----------------
 
+def _caret_to_acute(marked: str) -> str:
+    """Koziev format: '^' BEFORE the stressed vowel ('-д^е', 'зам^ок' =
+    stress on the following vowel) — same semantics as '+', convert via it."""
+    return plus_to_acute(marked.replace("^", "+"))
+
+
 def _parse_source_line(line: str):
     """One dictionary source line -> (plain, variant) or None.
-    Accepts: 'з+амок', 'за́мок' (U+0301), or 'замок за́мок' (plain + marked)."""
+    Accepts: 'з+амок', 'за́мок' (U+0301), 'замок за́мок' (plain + marked),
+    and Koziev TSV 'замок\\tзам^ок' ('^' before the stressed vowel)."""
     line = line.strip()
     if not line or line.startswith("#"):
         return None
     parts = line.split()
     marked = None
     for p in parts:
-        if "+" in p or ACUTE in p:
+        if "+" in p or ACUTE in p or "^" in p:
             marked = p
             break
     if marked is None:
         return None
-    variant = plus_to_acute(marked) if "+" in marked else marked
+    if "^" in marked:
+        variant = _caret_to_acute(marked)
+    elif "+" in marked:
+        variant = plus_to_acute(marked)
+    else:
+        variant = marked
     plain = strip_marks(variant).lower()
-    if not plain.isalpha():
+    if not plain.replace("-", "").isalpha():
         return None
     return plain, variant.lower()
+
+
+def _iter_source(src: Path):
+    """Yield (plain, variant) pairs from one source file.
+    Supports .txt/.tsv lines and RUAccent-style JSON dicts (.json / .json.gz):
+    {plain: 'м+аркед'}."""
+    name = src.name.lower()
+    if name.endswith(".json") or name.endswith(".json.gz"):
+        opener = gzip.open if name.endswith(".gz") else open
+        with opener(src, "rt", encoding="utf-8") as f:
+            data = json.load(f)
+        for plain, marked in data.items():
+            if not isinstance(marked, str):
+                continue
+            variant = plus_to_acute(marked) if "+" in marked else marked
+            p = strip_marks(variant).lower()
+            if p.replace("-", "").isalpha():
+                yield p, variant.lower()
+        return
+    for line in src.read_text(encoding="utf-8").splitlines():
+        parsed = _parse_source_line(line)
+        if parsed:
+            yield parsed
 
 
 def build_db(source_paths, out_path):
@@ -89,17 +126,18 @@ def build_db(source_paths, out_path):
     stats = {}
     for src in source_paths:
         src = Path(src)
-        added = 0
-        for line in src.read_text(encoding="utf-8").splitlines():
-            parsed = _parse_source_line(line)
-            if not parsed:
-                continue
-            plain, variant = parsed
-            cur = con.execute(
-                "INSERT OR IGNORE INTO forms(plain, variant, source) VALUES (?,?,?)",
-                (plain, variant, src.name))
-            added += cur.rowcount
-        stats[src.name] = added
+        before = con.total_changes
+        batch = []
+        for plain, variant in _iter_source(src):
+            batch.append((plain, variant, src.name))
+            if len(batch) >= 50000:
+                con.executemany(
+                    "INSERT OR IGNORE INTO forms(plain, variant, source) VALUES (?,?,?)", batch)
+                batch.clear()
+        if batch:
+            con.executemany(
+                "INSERT OR IGNORE INTO forms(plain, variant, source) VALUES (?,?,?)", batch)
+        stats[src.name] = con.total_changes - before
     con.execute("CREATE INDEX idx_forms_plain ON forms(plain)")
     con.commit()
     stats["total_forms"] = con.execute("SELECT COUNT(DISTINCT plain) FROM forms").fetchone()[0]
