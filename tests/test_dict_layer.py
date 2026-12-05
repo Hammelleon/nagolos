@@ -82,3 +82,11 @@ class TestPriority(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestUkrainianLetters(unittest.TestCase):
+    def test_ua_words_tokenize_whole(self):
+        d = {"кішка": ["кі\u0301шка"], "мова": ["мо\u0301ва"]}
+        out, rep = accent_text("Кішка і мова.", {}, d, None)
+        self.assertIn("Кі\u0301шка", out)
+        self.assertIn("мо\u0301ва", out)

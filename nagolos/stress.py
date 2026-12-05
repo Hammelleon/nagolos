@@ -10,6 +10,7 @@ import unicodedata
 
 ACUTE = "\u0301"
 RU_VOWELS = "аеёиоуыэюяАЕЁИОУЫЭЮЯ"
+UA_VOWELS = "аеєиіїоуюяАЕЄИІЇОУЮЯ"
 EN_VOWELS = "aeiouyAEIOUY"
 
 # Homographs to highlight in the editor ("check me"), RU + EN.
@@ -80,7 +81,7 @@ def move_stress_in_word(word: str, plain_vowel_index: int) -> str:
     plain = strip_marks(word)
     if plain_vowel_index < 0 or plain_vowel_index >= len(plain):
         raise ValueError("index out of range")
-    if plain[plain_vowel_index] not in RU_VOWELS and plain[plain_vowel_index] not in EN_VOWELS:
+    if plain[plain_vowel_index] not in RU_VOWELS and plain[plain_vowel_index] not in UA_VOWELS and plain[plain_vowel_index] not in EN_VOWELS:
         raise ValueError("stress can only sit on a vowel")
     if word_stress_index(word) == plain_vowel_index:
         return plain  # toggle off
@@ -127,7 +128,7 @@ def click_to_stress(text: str, char_offset: int) -> str:
     if not hit:
         return text
     plain_word = strip_marks(word)
-    if plain_word[plain_idx] not in RU_VOWELS and plain_word[plain_idx] not in EN_VOWELS:
+    if plain_word[plain_idx] not in RU_VOWELS and plain_word[plain_idx] not in UA_VOWELS and plain_word[plain_idx] not in EN_VOWELS:
         return text
     new_word = move_stress_in_word(word, plain_idx)
     return text[:start] + prefix + new_word + suffix + text[end:]

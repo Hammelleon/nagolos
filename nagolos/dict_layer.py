@@ -11,13 +11,13 @@ Dictionaries map: plain lowercase wordform -> list of marked variants
 (U+0301 format). One variant = apply; many = ambiguous.
 """
 import re
-from .stress import ACUTE, strip_marks, plus_to_acute, RU_VOWELS, EN_VOWELS
+from .stress import ACUTE, strip_marks, plus_to_acute, RU_VOWELS, UA_VOWELS, EN_VOWELS
 
-WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁё]+(?:\u0301[A-Za-zА-Яа-яЁё]*)*")
+WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁёІіЇїЄєҐґ]+(?:\u0301[A-Za-zА-Яа-яЁёІіЇїЄєҐґ]*)*")
 
 
 def _vowel_count(plain: str) -> int:
-    return sum(1 for c in plain if c in RU_VOWELS or c in EN_VOWELS)
+    return sum(1 for c in plain if c in RU_VOWELS or c in UA_VOWELS or c in EN_VOWELS)
 
 
 def lookup_word(word, personal, dictionary):
