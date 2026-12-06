@@ -95,7 +95,7 @@ milestones, together with the Video mode above — see
 Nagolos is **free** and open source (MIT). Ready packages are published
 on the [Releases](https://github.com/Hammelleon/nagolos/releases) page —
 no activation, no subscription. The v1.1.0 release ships the
-ColibriChat adapter: the production stress engine with its dictionaries,
+Nagolos adapter: the production stress engine with its dictionaries,
 verified end-to-end (14/14 acceptance checks).
 
 ## Core library (in this repo)
