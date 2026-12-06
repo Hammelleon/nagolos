@@ -92,12 +92,11 @@ milestones, together with the Video mode above — see
 
 ## How to get Nagolos
 
-This repository is the project's **showcase**: description, design and
-the tested stress core. The finished program is **not** a public
-download — it is issued **on request**: write to
-**mvsoftwarestudio.tb@gmail.com**, and we send you the build together
-with a personal activation code for your machine. One honest fixed
-price, no subscription, yours forever.
+Nagolos is **free** and open source (MIT). Ready packages are published
+on the [Releases](https://github.com/Hammelleon/nagolos/releases) page —
+no activation, no subscription. The v1.1.0 release ships the
+ColibriChat adapter: the production stress engine with its dictionaries,
+verified end-to-end (14/14 acceptance checks).
 
 ## Core library (in this repo)
 
